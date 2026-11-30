@@ -44,9 +44,6 @@ Plug 'vim-python/python-syntax' "python syntax highlighting
 Plug 'tmhedberg/SimpylFold' "python folding for python-syntax
 Plug 'deoplete-plugins/deoplete-jedi' "python autocompletion
 
-" handlebars
-Plug 'mustache/vim-mustache-handlebars'
-
 " yaml
 Plug 'pedrohdz/vim-yaml-folds'
 
@@ -179,7 +176,7 @@ nnoremap <Leader>cf :OmniSharpCodeFormat<CR>
 augroup omnisharp_commands
     autocmd!
     " Show type information automatically when the cursor stops moving
-    autocmd CursorHold *.cs OmniSharpTypeLookup
+    autocmd CursorHold *.cs silent! call OmniSharp#TypeLookupWithoutDocumentation()
     " The following commands are contextual, based on the cursor position.
     autocmd FileType cs nnoremap <buffer> gd :OmniSharpGotoDefinition<CR>
     autocmd FileType cs nnoremap <buffer> <Leader>fi :OmniSharpFindImplementations<CR>
@@ -200,4 +197,4 @@ augroup omnisharp_commands
 augroup END
 """" end: OmniSharp config"""""
 
-let g:python3_host_prog = '~/virtualenvs/venv/bin/python3'
+let g:python3_host_prog = '~/VirtualEnvs/venv3.13/bin/python3'

@@ -67,6 +67,9 @@ ZSH_THEME="robbyrussell"
 plugins=(
     aliases
     aws
+    docker
+    docker-compose
+    dotenv
     git
     tmux
     zsh-completions # Clone git@github.com:zsh-users/zsh-completions into $ZSH_CUSTOM/custom/plugins
@@ -77,7 +80,6 @@ autoload -U compinit && compinit
 
 # Initialize oh my zsh
 source $ZSH/oh-my-zsh.sh
-
 
 # User configuration
 
@@ -113,7 +115,7 @@ source $HOME/.env
 export PATH=$PATH:$HOME/.local/bin
 
 # Add dotnet environment variables
-export DOTNET_ROOT=$HOME/dotnet
+export DOTNET_ROOT="/usr/local/share/dotnet"
 export PATH=$PATH:$DOTNET_ROOT
 export MSBuildSDKsPath=$DOTNET_ROOT/sdk/$(dotnet --version)/Sdks
 export PATH=$PATH:$MSBuildSDKsPath:$HOME/.dotnet/tools
@@ -133,9 +135,17 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-export VIRTUAL_ENV=$HOME/virtualenvs/venv
-source $VIRTUAL_ENV/bin/activate
-
+source $HOME/VirtualEnvs/venv3.13/bin/activate
 nvm use default
 
-export PATH=/var/lib/snapd/snap/bin:$PATH
+export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/josemanuelmarronruiz/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+export PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
+# End of Docker CLI completions
+export PATH="$HOME/.local/bin:$PATH"
+
+export GPG_TTY=$(tty)
