@@ -87,9 +87,9 @@ source $ZSH/oh-my-zsh.sh
 export ARCHFLAGS="-arch x86_64"
 
 # ssh
-export SSH_KEY_PATH="$HOME/.ssh/id_ed25519_jmmarrongbm"
 eval "$(ssh-agent -s)"
-ssh-add $SSH_KEY_PATH
+ssh-add --apple-use-keychain $HOME/.ssh/id_ed25519
+ssh-add --apple-use-keychain $HOME/.ssh/id_ed25519_github_manemarron
 
 # Update manpath
 export MANPATH="/usr/local/man:$MANPATH"
@@ -99,7 +99,9 @@ export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
-    export EDITOR='nvim'
+    export NVIM_APPNAME=nvim-next
+    export EDITOR=nvim
+    export VISUAL=nvim
 else
     export EDITOR='mvim'
 fi
@@ -121,7 +123,7 @@ export MSBuildSDKsPath=$DOTNET_ROOT/sdk/$(dotnet --version)/Sdks
 export PATH=$PATH:$MSBuildSDKsPath:$HOME/.dotnet/tools
 
 # Add java environment variables
-export JAVA_HOME=/usr/lib/jvm/default-runtime
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home
 export M2_HOME=$HOME/Applications/maven
 export MAVEN_HOME=$HOME/Applications/maven
 export PATH=$PATH:$MAVEN_HOME/bin
@@ -148,4 +150,8 @@ export PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
 # End of Docker CLI completions
 export PATH="$HOME/.local/bin:$PATH"
 
-export GPG_TTY=$(tty)
+export NVIM_NETCOREDBG="$(find "$HOME/.local/opt/netcoredbg-3.2.0-1092" -type f -name netcoredbg -print -quit)"
+
+nvim() {
+  NVIM_APPNAME=nvim-next command nvim "$@"
+}
