@@ -39,7 +39,7 @@ if [[ -n "${ZSH_SSH_ADD_ARGS:-}" ]]; then
     zstyle :omz:plugins:ssh-agent ssh-add-args "${(@z)ZSH_SSH_ADD_ARGS}"
 fi
 
-plugins=(aliases aws docker docker-compose dotenv git tmux)
+plugins=(aliases aws docker docker-compose git tmux)
 if (( $+commands[ssh-agent] && $+commands[ssh-add] )); then
     plugins+=(ssh-agent)
 fi
