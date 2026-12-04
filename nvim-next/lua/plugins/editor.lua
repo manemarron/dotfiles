@@ -1,4 +1,19 @@
 return {
+  { 'github/copilot.vim',
+    init = function() vim.g.copilot_no_tab_map = true end,
+    config = function()
+      vim.keymap.set('i', '<C-g>j', 'copilot#Accept("")', {
+        expr = true, replace_keycodes = false, desc = 'Accept Copilot suggestion',
+      })
+    end,
+  },
+  { 'CopilotC-Nvim/CopilotChat.nvim',
+    dependencies = { 'nvim-lua/plenary.nvim' },
+    opts = {},
+    keys = {
+      { '<leader>cc', '<cmd>CopilotChatToggle<CR>', desc = 'Toggle Copilot Chat' },
+    },
+  },
   { 'folke/snacks.nvim', priority = 1000, lazy = false,
     opts = { picker = { enabled = true } },
     keys = {
