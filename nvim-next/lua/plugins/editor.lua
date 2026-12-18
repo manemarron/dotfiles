@@ -7,11 +7,21 @@ return {
       })
     end,
   },
-  { 'CopilotC-Nvim/CopilotChat.nvim',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    opts = {},
+  { 'folke/sidekick.nvim',
+    cmd = 'Sidekick',
+    opts = { nes = { enabled = false } },
     keys = {
-      { '<leader>cc', '<cmd>CopilotChatToggle<CR>', desc = 'Toggle Copilot Chat' },
+      { '<leader>cc', function()
+        require('sidekick.cli').toggle({ name = 'copilot', focus = true })
+      end, desc = 'Toggle GitHub Copilot CLI' },
+      { '<leader>cc', function()
+        require('sidekick.cli').send({
+          name = 'copilot', msg = '{selection}', focus = true, submit = false,
+        })
+      end, mode = 'x', desc = 'Send selection to GitHub Copilot CLI' },
+      { '<leader>cd', function()
+        require('sidekick.cli').toggle({ name = 'codex', focus = true })
+      end, desc = 'Toggle Codex CLI' },
     },
   },
   { 'folke/snacks.nvim', priority = 1000, lazy = false,

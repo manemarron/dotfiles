@@ -336,6 +336,37 @@ Inside Neovim, install the external tools:
 
 Restart Neovim after installation. The configuration already includes the additional Mason registry used by `roslyn`, native LSP setup, and Roslyn's dedicated-process command. LuaRocks is disabled because the current plugin setup does not require it.
 
+### Optional AI CLI integrations
+
+The `nvim-next` profile uses `folke/sidekick.nvim` for the Copilot and Codex CLI shortcuts in the [cheat sheet](nvim-next/CHEATSHEET.md). Sidekick is installed with the other Neovim plugins by `:Lazy restore`; install the CLI programs separately and make sure they are on `PATH` when launching Neovim.
+
+Install GitHub Copilot CLI using the [official instructions](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli). On macOS with Homebrew:
+
+```sh
+brew install --cask copilot-cli
+```
+
+Install OpenAI Codex CLI with npm, as described in the [Codex CLI documentation](https://github.com/openai/codex):
+
+```sh
+npm install -g @openai/codex
+```
+
+Authenticate each CLI using its own login flow:
+
+```sh
+copilot login
+codex login
+```
+
+These CLIs manage their authentication separately from `~/.env`; do not put their credentials in the repository. Confirm both commands are available in the shell before launching Neovim:
+
+```sh
+command -v copilot codex
+copilot --version
+codex --version
+```
+
 Use the repository's installed Prettier and ESLint when available. Install application dependencies with its normal package manager before expecting project-specific rules and imports to work.
 
 ### Native .NET debugger on each OS

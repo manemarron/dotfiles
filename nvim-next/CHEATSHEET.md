@@ -30,6 +30,10 @@ Use **Normal mode** unless stated otherwise. Press `Esc` to return to Normal mod
 | Code lenses | `Space cl` | Run a code lens, when available |
 | Formatting | `Space cf` | Format the current file |
 | Formatting | Select text, then `Space cf` | Format selection through Conform; C# currently formats the whole buffer |
+| AI | `Space cc` | Toggle GitHub Copilot CLI |
+| AI | Select text, then `Space cc` | Add the selection to the Copilot CLI prompt for review before submitting |
+| AI | `Space cd` | Toggle Codex CLI |
+| AI | `Ctrl-g`, then `j` in Insert mode | Accept the Copilot inline suggestion |
 | Diagnostics | `Space e` | Show diagnostic details |
 | Diagnostics | `Space q` | Put diagnostics in the quickfix list |
 | Search | `Esc` | Clear search highlighting |
